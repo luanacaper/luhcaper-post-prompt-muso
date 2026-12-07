@@ -291,8 +291,12 @@ Me entregue o texto de cada slide e uma sugestão de legenda. Nada de número qu
 
   <section class="passo">
     <div class="card">
-      <span class="tag">e o presente?</span>
-      <p style="margin:0">O código de 1 bilhão de tokens vai no direct, junto com o link desta página. Se não chegou, me chama no direct do <b>@luhcaper</b>.</p>
+      <span class="tag">seu presente</span>
+      <p style="margin:0 0 12px">Código pra ganhar <b>1 bilhão de tokens</b> e usar a sua Muse sem limite:</p>
+      <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+        <span id="codigo" style="font:800 30px/1 'Poppins';letter-spacing:.08em;background:var(--creme);border:2px dashed var(--ink);border-radius:16px;padding:12px 20px">6fxehg</span>
+        <button class="copiar" data-alvo="codigo" style="background:var(--ink);color:var(--lima)">Copiar código</button>
+      </div>
     </div>
   </section>
 </main>
@@ -308,8 +312,9 @@ Me entregue o texto de cada slide e uma sugestão de legenda. Nada de número qu
 <script>
   document.querySelectorAll('button.copiar').forEach(function(b){
     b.addEventListener('click', function(){
-      var t = document.getElementById(b.dataset.alvo).innerText;
-      function feito(){ b.textContent='Copiado ✓'; b.classList.add('ok'); setTimeout(function(){ b.textContent='Copiar'; b.classList.remove('ok'); }, 2000); }
+      var t = document.getElementById(b.dataset.alvo).innerText.trim();
+      var rot = b.dataset.rotulo || (b.dataset.rotulo = b.textContent);
+      function feito(){ b.textContent='Copiado ✓'; b.classList.add('ok'); setTimeout(function(){ b.textContent=rot; b.classList.remove('ok'); }, 2000); }
       if (navigator.clipboard && window.isSecureContext) {
         navigator.clipboard.writeText(t).then(feito, function(){ velho(t); feito(); });
       } else { velho(t); feito(); }
